@@ -1,0 +1,95 @@
+:root{
+  --bg:#0b1020; --panel:#121a33; --panel2:#0f1730; --line:#24315c;
+  --ink:#e8ecf8; --muted:#9aa7cc; --gold:#f2c14e; --teal:#2dd4bf;
+  --red:#fb7185; --green:#4ade80; --chip:#1b2750;
+}
+*{box-sizing:border-box}
+html{background:#0b1020}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 500px at 20% -10%,#1c2a5e 0,var(--bg) 55%);
+  color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;padding:22px 26px 40px}
+h1{margin:0;font-size:34px;letter-spacing:.5px}
+h1::after{content:"";display:block;width:86px;height:4px;background:linear-gradient(90deg,var(--gold),var(--teal));border-radius:2px;margin-top:6px}
+.sub{color:var(--muted);max-width:760px;margin:8px 0 0}
+.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.stamp{color:var(--muted);text-align:right;font-size:13px}
+.stamp b{color:var(--gold);font-size:20px;display:block}
+
+/* evidence-first cover */
+.evidence{margin:20px 0 14px;background:linear-gradient(135deg,#16224d,#0e2a33);
+  border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.evidence h2{margin:0 0 4px;font-size:17px;color:var(--gold);letter-spacing:.4px;text-transform:uppercase}
+.evidence .lede{color:var(--muted);margin:0 0 12px;max-width:980px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.card{background:rgba(10,15,34,.72);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .big{font-size:27px;font-weight:700;color:var(--teal)}
+.card .big.gold{color:var(--gold)}
+.card .lab{color:var(--muted);font-size:12.5px;margin-top:2px}
+.card .lab b{color:var(--ink)}
+.rejected{margin-top:12px;color:var(--muted);font-size:13.5px;border-top:1px dashed var(--line);padding-top:10px}
+.rejected b{color:var(--red)}
+
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:14px 0 10px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.controls input,.controls select{background:#0a1128;color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:7px 9px;font-size:14px;min-width:150px}
+.controls .check{flex-direction:row;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+.controls .check input{min-width:0;width:17px;height:17px;accent-color:var(--gold)}
+.count{margin-left:auto;color:var(--gold);font-weight:600}
+
+.layout{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(320px,.95fr);gap:16px;align-items:start}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}}
+.boardwrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 10px 12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{color:var(--muted);text-align:right;padding:10px 8px;border-bottom:2px solid var(--line);
+  cursor:pointer;white-space:nowrap;font-size:12px;text-transform:uppercase;letter-spacing:.5px;user-select:none}
+th:first-child,th:nth-child(2){text-align:left}
+th.sorted{color:var(--gold)}
+td{padding:8px 6px;border-bottom:1px solid #1a2547;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td:first-child,td:nth-child(2){text-align:left}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#182350}
+tbody tr.sel{background:#1d2c63;outline:1px solid var(--gold)}
+.rank{color:var(--gold);font-weight:700}
+.rng{color:var(--muted);font-size:12px}
+.name{font-weight:600}
+.cat{color:var(--muted);font-size:12px;display:block}
+.wl{color:var(--gold);font-size:11px;border:1px solid var(--gold);border-radius:20px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.bar{display:inline-block;width:42px;height:8px;background:#0a1128;border-radius:4px;vertical-align:middle;margin-right:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.verdict{font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--chip)}
+.v-FARM{color:#052e16;background:var(--green)} .v-FARMSMALL{color:#3a2a02;background:var(--gold)}
+.v-WATCHONLY{color:var(--muted)}
+.hint{color:var(--muted);font-size:13px;margin:10px 4px 0}
+
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:sticky;top:14px}
+.detail h2{margin:0;font-size:23px}
+.detail .meta{color:var(--muted);font-size:13px;margin:4px 0 12px}
+.detail h3{color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.6px;margin:16px 0 7px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kpi{background:#0a1128;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.kpi .v{font-size:19px;font-weight:700;color:var(--teal)}
+.kpi .k{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+.detail ol{margin:0;padding-left:20px}
+.detail ol li{margin:7px 0}
+.sens{width:100%;font-size:13px}
+.sens th,.sens td{text-align:right;padding:5px 7px}
+.sens th:first-child,.sens td:first-child{text-align:left}
+.note{color:var(--muted);font-size:13px}
+
+.method,.live{margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.method h2,.live h2{margin:0 0 8px;font-size:18px;color:var(--gold)}
+.method p{color:#c6cfec;max-width:1080px}
+.method code{background:#0a1128;padding:1px 6px;border-radius:5px;color:var(--teal)}
+.livegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px;margin-top:10px}
+.livecard{background:#0a1128;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px}
+.livecard b{font-size:14px} .livecard span{color:var(--muted);display:block}
+footer{color:var(--muted);font-size:13px;margin-top:18px;max-width:1080px}
+
+body.compact .top,body.compact .evidence{display:none}
+body.compact{padding-top:14px}
+.detail{font-size:13.5px;padding:14px 16px}
+.detail ol li{margin:5px 0}
+.kpi{padding:7px 10px}.kpi .v{font-size:17px}
+.detail h3{margin:12px 0 5px}

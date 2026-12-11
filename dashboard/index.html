@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — size-curve value, held-out odds, costed farm plans</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Pre-token protocols ranked by implied launch value — every number below is
+    recomputed from the sealed snapshot on each run, and the evidence is on the cover, not in a footnote.</p>
+  </div>
+  <div class="stamp" id="stamp"></div>
+</header>
+
+<section class="evidence" id="evidence" aria-label="Held-out validation evidence"></section>
+
+<section class="controls" aria-label="Board filters">
+  <label>Search <input id="q" type="search" placeholder="name, category, chain…"></label>
+  <label>Category <select id="fcat"><option value="">All categories</option></select></label>
+  <label>Verdict <select id="fverdict">
+    <option value="">All verdicts</option><option>FARM</option><option>FARM SMALL</option><option>WATCH ONLY</option>
+  </select></label>
+  <label>Min odds <select id="fodds">
+    <option value="0">any</option><option value="0.35">≥ 35%</option>
+    <option value="0.5">≥ 50%</option><option value="0.65">≥ 65%</option>
+  </select></label>
+  <label class="check"><input id="fwl" type="checkbox"> Watchlist only (≥ $50M floor)</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="boardwrap" aria-label="Ranked board">
+    <table id="board">
+      <thead><tr id="headrow"></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p class="hint">Click a row for its detail view: farm steps with cost and time, capital×share
+    sensitivity, and the growth / age / odds signals. Click a column header to sort.</p>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="method" id="method" aria-label="Method"></section>
+<section class="live" id="live" aria-label="Already trading, set aside"></section>
+
+<footer>
+  <p>Implied value is this entry's own claim: what a launch would be worth if the protocol's
+  record stayed as it is. It is not a prediction that a token will launch, and odds are a
+  held-out-tested probability that a protocol like this records one — never a promise.
+  “Records no token” means the snapshot's DefiLlama record carries none.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
